@@ -1,4 +1,4 @@
-const lista =  ['banana', 'morango', 'abacaxi'];
+const lista =  ['banana', 'morango', 'abacaxi'];  // array de frutas
 
 function adicionarFruta(fruta) {  // função para adicionar uma fruta à lista
     lista.push(fruta);    // adiciona a fruta ao final da lista
