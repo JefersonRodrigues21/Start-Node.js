@@ -5,6 +5,8 @@ import data from './data.js';
 const app = express();
 const port = 3333;
 
+app.use(express.json()); //middleware to parse JSON
+
 app.listen(port, () => { //start server
     console.log(`server is running on port ${port}...`);
 });
@@ -18,9 +20,32 @@ app.get("/frutas", (req, res) => {
 });
 
 app.post('/frutas', (req, res) => {
-    const data = req.body;
+    const dataRequest = req.body;
 
-    data.push(data.fruta);
+    data.push(dataRequest.fruta);
 
-    res.status(200).json({success: true, msg: 'Fruta cadastrada com sucesso!'});
+    res.status(200).json({ success: true, msg: 'Fruta cadastrada com sucesso!'});
+});
+
+app.delete("/frutas", (req, res) => {
+    const { fruta } = req.body;
+
+    const index = data.findIndex((item) => item === fruta);
+
+    data.splice(index, 1);
+    
+    res.status(200).json({success: true, msg: 'Fruta excluída com sucesso!'});
+})
+
+app.put('/frutas/:fruta', (req, res) => {
+    const { fruta } = req.params;
+    const {novaFruta} = req.body;
+
+    const index = data.findIndex(item => item === fruta);
+
+    data[index] = novaFruta;
+
+    res
+        .status(200)
+        .json({ success: true, msg: 'Fruta atualizada com sucesso!', fruta });
 });

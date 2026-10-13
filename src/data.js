@@ -1,3 +1,3 @@
-const data = ['banana', 'morango', 'abacaxi', 'uva', 'laranja'];
+const data = [];
 
 export default data;
