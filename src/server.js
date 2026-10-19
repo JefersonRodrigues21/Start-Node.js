@@ -22,6 +22,10 @@ app.get("/frutas", (req, res) => {
 app.post('/frutas', (req, res) => {
     const dataRequest = req.body;
 
+    if (!dataRequest.fruta){
+        res.status(400).json({ success: false, msg: "Campo fruta é obrigatório!"});
+    }
+
     data.push(dataRequest.fruta);
 
     res.status(200).json({ success: true, msg: 'Fruta cadastrada com sucesso!'});
