@@ -1,55 +1,68 @@
-import express from 'express'; 
+import express from "express";
 
-import data from './data.js';
+import data from "./data.js";
 
 const app = express();
 const port = 3333;
 
 app.use(express.json()); //middleware to parse JSON
 
-app.listen(port, () => { //start server
-    console.log(`server is running on port ${port}...`);
+app.listen(port, () => {
+  //start server
+  console.log(`server is running on port ${port}...`);
 });
 
-app.get('/', (req, res) => { //test route
-    res.status(200).json({success: true, msg: "Hello, i'm START NODE!"});
-})
+app.get("/", (req, res) => {
+  //test route
+  res.status(200).json({ success: true, msg: "Hello, i'm START NODE!" });
+});
 
 app.get("/frutas", (req, res) => {
-    res.status(200).json({success: true, data: data});
+  res.status(200).json({ success: true, data: data });
 });
 
-app.post('/frutas', (req, res) => {
-    const dataRequest = req.body;
+app.post("/frutas", (req, res) => {
+  const dataRequest = req.body;
 
-    if (!dataRequest.fruta){
-        res.status(400).json({ success: false, msg: "Campo fruta é obrigatório!"});
-    }
+  if (!dataRequest.fruta) {
+    return res
+      .status(400)
+      .json({ success: false, msg: "Campo fruta é obrigatório!" });
+  }
 
-    data.push(dataRequest.fruta);
+  if (dataRequest.fruta.length < 3) {
+    return res
+      .status(400)
+      .json({
+        success: false,
+        msg: "Campo fruta deve ter no mínimo 3 caracteres!",
+      });
+  }
 
-    res.status(200).json({ success: true, msg: 'Fruta cadastrada com sucesso!'});
+  data.push(dataRequest.fruta);
+
+  res.status(200).json({ success: true, msg: "Fruta cadastrada com sucesso!" });
 });
 
 app.delete("/frutas", (req, res) => {
-    const { fruta } = req.body;
+  const { fruta } = req.body;
 
-    const index = data.findIndex((item) => item === fruta);
+  const index = data.findIndex((item) => item === fruta);
 
-    data.splice(index, 1);
-    
-    res.status(200).json({success: true, msg: 'Fruta excluída com sucesso!'});
-})
+  data.splice(index, 1);
 
-app.put('/frutas/:fruta', (req, res) => {
-    const { fruta } = req.params;
-    const {novaFruta} = req.body;
+  res.status(200).json({ success: true, msg: "Fruta excluída com sucesso!" });
+});
 
-    const index = data.findIndex(item => item === fruta);
+app.put("/frutas/:fruta", (req, res) => {
+  const { fruta } = req.params;
+  const { novaFruta } = req.body;
 
-    data[index] = novaFruta;
+  const index = data.findIndex((item) => item === fruta);
 
-    res
-        .status(200)
-        .json({ success: true, msg: 'Fruta atualizada com sucesso!', fruta });
+  data[index] = novaFruta;
+
+  res
+    .status(200)
+    .json({ success: true, msg: "Fruta atualizada com sucesso!", fruta });
 });
